@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingTop="45dp"
+    android:clipToPadding="false">
+
+    <TextView
+        android:id="@+id/tvHikeTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Observations for Hike"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="12dp"
+        android:padding="12dp"
+        android:background="#F0F0F0">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add New Observation"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etObsName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Observation (e.g. Saw a deer)" />
+
+        <EditText
+            android:id="@+id/etObsComments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Comments (Optional)" />
+
+        <Button
+            android:id="@+id/btnAddObs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Observation"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvObservations"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="12dp" />
+
+</LinearLayout>

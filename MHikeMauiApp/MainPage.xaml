@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MHikeMauiApp.MainPage"
+             Title="M-Hike Cross-Platform Prototype">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="M-Hike Management" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="#1E88E5" />
+
+            <!-- Hike Name -->
+            <Entry x:Name="entryName" Placeholder="Hike Name (*)" />
+
+            <!-- Location -->
+            <Entry x:Name="entryLocation" Placeholder="Location (*)" />
+
+            <!-- Date Picker -->
+            <DatePicker x:Name="datePickerHike" Format="dd/MM/yyyy" />
+
+            <!-- Parking Switch -->
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Parking Available:" VerticalOptions="Center" />
+                <Switch x:Name="switchParking" />
+            </HorizontalStackLayout>
+
+            <!-- Length -->
+            <Entry x:Name="entryLength" Placeholder="Length (km) (*)" Keyboard="Numeric" />
+
+            <!-- Difficulty Picker -->
+            <Picker x:Name="pickerDifficulty" Title="Select Difficulty">
+                <Picker.Items>
+                    <x:String>Easy</x:String>
+                    <x:String>Medium</x:String>
+                    <x:String>High</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Description -->
+            <Editor x:Name="editorDescription" Placeholder="Description (Optional)" HeightRequest="70" />
+
+            <!-- Save Button -->
+            <Button Text="Save Hike to SQLite" 
+                    Clicked="OnSaveHikeClicked" 
+                    BackgroundColor="#1E88E5" 
+                    TextColor="White" 
+                    FontAttributes="Bold" />
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,10" />
+
+            <!-- Hike List -->
+            <Label Text="Saved Hikes List (SQLite)" FontSize="18" FontAttributes="Bold" />
+
+            <CollectionView x:Name="collectionViewHikes" HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,4" Padding="10" Stroke="#CBD5E1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <HorizontalStackLayout Spacing="15">
+                                <VerticalStackLayout WidthRequest="220">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" TextColor="#0F172A" />
+                                    <Label Text="{Binding Location, StringFormat='📍 Location: {0}'}" FontSize="13" />
+                                    <Label Text="{Binding Length, StringFormat='📏 Length: {0} km'}" FontSize="12" TextColor="Gray" />
+                                </VerticalStackLayout>
+                                <Button Text="Delete" 
+                                        Clicked="OnDeleteHikeClicked" 
+                                        CommandParameter="{Binding .}" 
+                                        BackgroundColor="#EF4444" 
+                                        TextColor="White" 
+                                        HeightRequest="36" 
+                                        VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
